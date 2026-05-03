@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEKNODZ - عالم إكسسوارات الهواتف</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Swiper.js for Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .cart-sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .cart-hidden {
+            transform: translateX(100%);
+        }
+        /* Custom Swiper Styles */
+        .swiper {
+            width: 100%;
+            height: 450px;
+        }
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .swiper-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .slide-content {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">TEKNODZ <i class="fas fa-mobile-alt"></i></h1>
+            
+            <nav class="hidden md:flex space-x-reverse space-x-6 font-medium">
+                <a href="#home" class="hover:text-blue-600">الرئيسية</a>
+                <a href="#products" class="hover:text-blue-600">المنتجات</a>
+                <a href="#about" class="hover:text-blue-600">عن المتجر</a>
+            </nav>
+
+            <button onclick="toggleCart()" class="relative p-2 bg-blue-100 rounded-full text-blue-600 hover:bg-blue-200 transition">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Slider Section -->
+    <section id="home" class="relative">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1200');">
+                    <div class="slide-content text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4">أفضل الإكسسوارات من TEKNODZ</h2>
+                        <p class="text-xl mb-6">احصل على حماية كاملة وأناقة لا مثيل لها</p>
+                        <a href="#products" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition">تسوق الآن</a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1200');">
+                    <div class="slide-content text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4">عرض السماعات اللاسلكية</h2>
+                        <p class="text-xl mb-6">خصم يصل إلى 30% على جميع السماعات لفترة محدودة</p>
+                        <a href="#products" class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-full font-bold transition">اكتشف العرض</a>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1583863788434-e58a36330cf0?q=80&w=1200');">
+                    <div class="slide-content text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4">شواحن فائقة السرعة</h2>
+                        <p class="text-xl mb-6">لا تدع بطاريتك تنفذ أبداً مع تقنيات الشحن الحديثة</p>
+                        <a href="#products" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold transition">اشترِ الآن</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Navigation buttons -->
+            <div class="swiper-button-next !text-white"></div>
+            <div class="swiper-button-prev !text-white"></div>
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container mx-auto px-4 py-16">
+        <h3 class="text-3xl font-bold text-center mb-12">منتجاتنا المختارة</h3>
+        
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- المنتجات سيتم توليدها عبر JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl z-50 cart-sidebar cart-hidden flex flex-col">
+        <div class="p-4 border-b flex justify-between items-center bg-blue-600 text-white">
+            <h4 class="text-xl font-bold">سلة المشتريات</h4>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        
+        <div id="cart-content-wrapper" class="flex-grow overflow-y-auto p-4">
+            <!-- Cart items list -->
+            <div id="cart-items" class="space-y-4 mb-8">
+                <p id="empty-cart-msg" class="text-center text-gray-500 mt-10">السلة فارغة حالياً</p>
+            </div>
+
+            <!-- Customer Info Form -->
+            <div id="customer-info" class="hidden border-t pt-6">
+                <h5 class="font-bold mb-4 text-blue-600 underline">معلومات التوصيل الإلزامية</h5>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm mb-1">الاسم الكامل</label>
+                        <input type="text" id="cust-name" class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="أدخل اسمك">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-1">رقم الهاتف</label>
+                        <input type="tel" id="cust-phone" class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="0XXXXXXXXX">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-1">العنوان بالتفصيل</label>
+                        <textarea id="cust-address" class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-400 outline-none" rows="2" placeholder="الولاية، البلدية، الشارع..."></textarea>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                    <p class="text-xs text-red-600 leading-relaxed font-bold">
+                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                        هام جداً: بعد الضغط على إتمام الشراء، يجب عليك الاتصال بالرقم <span class="underline">0675687190</span> لتأكيد طلبك، وإلا سيتم إلغاؤه تلقائياً.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4 text-xl font-bold">
+                <span>الإجمالي:</span>
+                <span id="cart-total">0.00</span> <span>د.ج</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">اتمام الشراء وتأكيد الطلب</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">جميع الحقوق محفوظة &copy; 2024 TEKNODZ</p>
+            <div class="flex justify-center space-x-reverse space-x-4">
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper.js Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // تم تحديث القائمة وحذف المنتجات المطلوبة
+        const products = [
+            { id: 1, name: "شاحن سريع 65 وات", price: 4500, category: "شواحن", image: "https://images.pexels.com/photos/36012993/pexels-photo-36012993.jpeg", desc: "متوافق مع جميع الهواتف الذكية" },
+            { id: 3, name: "سماعات بلوتوث برو", price: 8500, category: "سماعات", image: "https://images.pexels.com/photos/33936400/pexels-photo-33936400.jpeg", desc: "عزل ضجيج وصوت نقي جداً" },
+            { id: 4, name: "كابل USB-C متين", price: 950, category: "كابلات", image: "https://images.pexels.com/photos/3921633/pexels-photo-3921633.jpeg", desc: "مغطى بالنايلون المقاوم للقطع" },
+        
+            { id: 6, name: "باور بانك 20000mAh", price: 6500, category: "بطارياتhtt", image: "https://images.pexels.com/photos/8137313/pexels-photo-8137313.jpeg", desc: "شحن هاتفك 4 مرات متتالية" },
+            { id: 8, name: "ساعة ذكية رياضية", price: 12000, category: "ساعات", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400", desc: "تتبع نشاطك البدني بدقة" }
+        ];
+
+        let cart = [];
+
+        // Initialize Slider
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-5 flex-grow">
+                        <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">${product.category}</span>
+                        <h4 class="text-xl font-bold mt-2">${product.name}</h4>
+                        <p class="text-gray-600 text-sm mt-1">${product.desc}</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">${product.price} د.ج</span>
+                            <button onclick="addToCart(${product.id})" class="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('cart-hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+            
+            const btn = event.currentTarget;
+            const originalIcon = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.classList.replace('bg-blue-600', 'bg-green-500');
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                btn.classList.replace('bg-green-500', 'bg-blue-600');
+            }, 1000);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const customerInfo = document.getElementById('customer-info');
+
+            cartCount.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p id="empty-cart-msg" class="text-center text-gray-500 mt-10">السلة فارغة حالياً</p>';
+                cartTotal.innerText = '0.00';
+                customerInfo.classList.add('hidden');
+                return;
+            }
+
+            customerInfo.classList.remove('hidden');
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-reverse space-x-4 border-b pb-4">
+                    <img src="${item.image}" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-grow">
+                        <h5 class="font-bold text-sm">${item.name}</h5>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-blue-600 text-sm font-bold">${item.price} د.ج</span>
+                            <div class="flex items-center space-x-reverse space-x-2">
+                                <span class="text-gray-500 text-xs">الكمية: ${item.quantity}</span>
+                                <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.innerText = total.toLocaleString();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showModal('تنبيه', 'سلتك فارغة!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+
+            if (!name || !phone || !address) {
+                showModal('بيانات ناقصة', 'يرجى ملء جميع بيانات التوصيل للمتابعة.');
+                return;
+            }
+
+            showOrderConfirmation(name);
+        }
+
+        function showOrderConfirmation(customerName) {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[100] px-4";
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl border-t-8 border-red-600">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800">تم تسجيل طلبك مبدئياً!</h3>
+                    <p class="text-gray-600 mb-6 font-medium">مرحباً ${customerName}، لقد استلمنا تفاصيل طلبك.</p>
+                    
+                    <div class="bg-red-50 p-5 rounded-xl border border-red-200 mb-8">
+                        <p class="text-red-700 font-bold text-lg mb-3">خطوة إجبارية لتأكيد الطلب:</p>
+                        <p class="text-gray-700 mb-4 text-sm leading-relaxed">يرجى الاتصال الآن أو عبر الواتساب بهذا الرقم لتأكيد جديتك في الشراء وتحديد موعد التوصيل:</p>
+                        <a href="tel:0675687190" class="block w-full bg-red-600 text-white py-4 rounded-xl text-2xl font-bold shadow-lg hover:bg-red-700 transition transform hover:scale-105">
+                            0675687190
+                        </a>
+                        <p class="mt-3 text-xs text-red-500 font-bold">* في حال عدم الاتصال خلال 15 دقيقة، سيتم إلغاء الطلب تلقائياً.</p>
+                    </div>
+
+                    <button id="close-order-btn" class="text-gray-400 hover:text-gray-600 text-sm font-bold underline">إغلاق وفتح السلة مجدداً</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            document.getElementById('close-order-btn').onclick = () => {
+                modal.remove();
+                cart = [];
+                document.getElementById('cust-name').value = '';
+                document.getElementById('cust-phone').value = '';
+                document.getElementById('cust-address').value = '';
+                updateCartUI();
+                toggleCart();
+            };
+        }
+
+        function showModal(title, text) {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] px-4";
+            modal.innerHTML = `
+                <div class="bg-white rounded-xl p-6 max-w-sm w-full text-center shadow-2xl">
+                    <h3 class="text-xl font-bold mb-2 text-blue-600">${title}</h3>
+                    <p class="text-gray-600 mb-6">${text}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="bg-blue-600 text-white px-8 py-2 rounded-lg font-bold">حسناً</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
